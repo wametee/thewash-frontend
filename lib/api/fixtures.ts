@@ -1,0 +1,860 @@
+import type {
+  ActivityItem,
+  Booking,
+  Branch,
+  CommissionLedgerEntry,
+  Customer,
+  DashboardKpis,
+  Expense,
+  InventoryItem,
+  Job,
+  JobsByStatus,
+  LoyaltyProgram,
+  LoyaltyTransaction,
+  Organization,
+  Payment,
+  ReportSummary,
+  RevenueTrendPoint,
+  ServicePackage,
+  Session,
+  StockMovement,
+  User,
+  Vehicle,
+} from "@/types";
+
+export const MOCK_ORG: Organization = {
+  id: "org_1",
+  name: "Sparkle Auto Wash",
+  phone: "+254712345678",
+  email: "owner@sparklewash.co.ke",
+  address: "Ngong Road, Nairobi",
+  trialEndsAt: new Date(Date.now() + 12 * 24 * 60 * 60 * 1000).toISOString(),
+  subscriptionStatus: "trialing",
+  createdAt: "2026-01-15T08:00:00.000Z",
+};
+
+export const MOCK_BRANCHES: Branch[] = [
+  {
+    id: "br_1",
+    orgId: "org_1",
+    name: "Ngong Road",
+    address: "Ngong Road Mall, Nairobi",
+    phone: "+254712345678",
+    isActive: true,
+    createdAt: "2026-01-15T08:00:00.000Z",
+  },
+  {
+    id: "br_2",
+    orgId: "org_1",
+    name: "Westlands",
+    address: "Waiyaki Way, Westlands",
+    phone: "+254723456789",
+    isActive: true,
+    createdAt: "2026-03-01T08:00:00.000Z",
+  },
+];
+
+export const MOCK_USERS: User[] = [
+  {
+    id: "usr_1",
+    orgId: "org_1",
+    email: "owner@sparklewash.co.ke",
+    firstName: "Jane",
+    lastName: "Wanjiku",
+    phone: "+254712345678",
+    role: "owner",
+    isActive: true,
+    emailVerified: true,
+    createdAt: "2026-01-15T08:00:00.000Z",
+  },
+  {
+    id: "usr_2",
+    orgId: "org_1",
+    branchId: "br_1",
+    email: "desk@sparklewash.co.ke",
+    firstName: "Peter",
+    lastName: "Otieno",
+    phone: "+254734567890",
+    role: "front_desk",
+    payModel: "salary",
+    isActive: true,
+    emailVerified: true,
+    createdAt: "2026-01-20T08:00:00.000Z",
+  },
+  {
+    id: "usr_3",
+    orgId: "org_1",
+    branchId: "br_1",
+    email: "james@sparklewash.co.ke",
+    firstName: "James",
+    lastName: "Mwangi",
+    role: "attendant",
+    payModel: "commission",
+    commissionRate: 0.15,
+    isActive: true,
+    emailVerified: true,
+    createdAt: "2026-01-20T08:00:00.000Z",
+  },
+  {
+    id: "usr_4",
+    orgId: "org_1",
+    branchId: "br_1",
+    email: "grace@sparklewash.co.ke",
+    firstName: "Grace",
+    lastName: "Achieng",
+    role: "attendant",
+    payModel: "hybrid",
+    commissionRate: 0.1,
+    isActive: true,
+    emailVerified: true,
+    createdAt: "2026-02-01T08:00:00.000Z",
+  },
+  {
+    id: "usr_5",
+    orgId: "org_1",
+    branchId: "br_2",
+    email: "daniel@sparklewash.co.ke",
+    firstName: "Daniel",
+    lastName: "Kipchoge",
+    role: "attendant",
+    payModel: "commission",
+    commissionRate: 0.15,
+    isActive: true,
+    emailVerified: true,
+    createdAt: "2026-03-05T08:00:00.000Z",
+  },
+  {
+    id: "usr_6",
+    orgId: "org_1",
+    branchId: "br_2",
+    email: "admin.west@sparklewash.co.ke",
+    firstName: "Mercy",
+    lastName: "Njeri",
+    role: "branch_admin",
+    payModel: "salary",
+    isActive: true,
+    emailVerified: true,
+    createdAt: "2026-03-01T08:00:00.000Z",
+  },
+];
+
+export const MOCK_CUSTOMERS: Customer[] = [
+  {
+    id: "cus_1",
+    orgId: "org_1",
+    firstName: "David",
+    lastName: "Kamau",
+    email: "david.kamau@email.com",
+    phone: "+254701111111",
+    loyaltyPoints: 420,
+    visitCount: 18,
+    totalSpent: 32400,
+    createdAt: "2026-02-01T10:00:00.000Z",
+  },
+  {
+    id: "cus_2",
+    orgId: "org_1",
+    firstName: "Sarah",
+    lastName: "Naliaka",
+    phone: "+254702222222",
+    loyaltyPoints: 150,
+    visitCount: 6,
+    totalSpent: 9800,
+    createdAt: "2026-03-12T10:00:00.000Z",
+  },
+  {
+    id: "cus_3",
+    orgId: "org_1",
+    firstName: "Michael",
+    lastName: "Omondi",
+    email: "mike.omondi@email.com",
+    phone: "+254703333333",
+    loyaltyPoints: 890,
+    visitCount: 32,
+    totalSpent: 61200,
+    createdAt: "2026-01-20T10:00:00.000Z",
+  },
+  {
+    id: "cus_4",
+    orgId: "org_1",
+    firstName: "Faith",
+    lastName: "Wambui",
+    phone: "+254704444444",
+    loyaltyPoints: 50,
+    visitCount: 2,
+    totalSpent: 2400,
+    createdAt: "2026-06-01T10:00:00.000Z",
+  },
+  {
+    id: "cus_5",
+    orgId: "org_1",
+    firstName: "Brian",
+    lastName: "Mutua",
+    email: "brian.m@email.com",
+    phone: "+254705555555",
+    loyaltyPoints: 280,
+    visitCount: 11,
+    totalSpent: 19800,
+    createdAt: "2026-04-08T10:00:00.000Z",
+  },
+];
+
+export const MOCK_VEHICLES: Vehicle[] = [
+  {
+    id: "veh_1",
+    customerId: "cus_1",
+    orgId: "org_1",
+    make: "Toyota",
+    model: "Wish",
+    color: "Silver",
+    plateNumber: "KDA 123A",
+    vehicleType: "sedan",
+  },
+  {
+    id: "veh_2",
+    customerId: "cus_2",
+    orgId: "org_1",
+    make: "Mazda",
+    model: "CX-5",
+    color: "White",
+    plateNumber: "KDG 456B",
+    vehicleType: "suv",
+  },
+  {
+    id: "veh_3",
+    customerId: "cus_3",
+    orgId: "org_1",
+    make: "Subaru",
+    model: "Forester",
+    color: "Black",
+    plateNumber: "KDE 789C",
+    vehicleType: "suv",
+  },
+  {
+    id: "veh_4",
+    customerId: "cus_4",
+    orgId: "org_1",
+    make: "Nissan",
+    model: "Note",
+    color: "Blue",
+    plateNumber: "KDH 321D",
+    vehicleType: "sedan",
+  },
+  {
+    id: "veh_5",
+    customerId: "cus_5",
+    orgId: "org_1",
+    make: "Land Cruiser",
+    model: "Prado",
+    color: "Pearl",
+    plateNumber: "KCB 654E",
+    vehicleType: "suv",
+  },
+];
+
+export const MOCK_PACKAGES: ServicePackage[] = [
+  {
+    id: "pkg_1",
+    orgId: "org_1",
+    name: "Express Wash",
+    description: "Exterior wash, tire shine, and window clean",
+    basePrice: 800,
+    durationMinutes: 20,
+    isActive: true,
+  },
+  {
+    id: "pkg_2",
+    orgId: "org_1",
+    name: "Standard Detail",
+    description: "Full exterior + interior vacuum and wipe-down",
+    basePrice: 1500,
+    durationMinutes: 45,
+    isActive: true,
+  },
+  {
+    id: "pkg_3",
+    orgId: "org_1",
+    name: "Premium Shine",
+    description: "Full detail, wax, engine bay wipe, dashboard polish",
+    basePrice: 2800,
+    durationMinutes: 90,
+    isActive: true,
+  },
+  {
+    id: "pkg_4",
+    orgId: "org_1",
+    name: "Interior Only",
+    description: "Deep vacuum, seats, mats, and dashboard",
+    basePrice: 1200,
+    durationMinutes: 40,
+    isActive: true,
+  },
+];
+
+const now = Date.now();
+const hoursAgo = (h: number) => new Date(now - h * 60 * 60 * 1000).toISOString();
+const hoursFromNow = (h: number) => new Date(now + h * 60 * 60 * 1000).toISOString();
+
+export let MOCK_JOBS: Job[] = [
+  {
+    id: "job_1",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_1",
+    vehicleId: "veh_1",
+    packageId: "pkg_2",
+    attendantId: "usr_3",
+    status: "in_progress",
+    totalAmount: 1500,
+    checkedInAt: hoursAgo(0.5),
+    startedAt: hoursAgo(0.4),
+    customerName: "David Kamau",
+    vehicleLabel: "Toyota Wish · KDA 123A",
+    packageName: "Standard Detail",
+    attendantName: "James Mwangi",
+    branchName: "Ngong Road",
+  },
+  {
+    id: "job_2",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_2",
+    vehicleId: "veh_2",
+    packageId: "pkg_3",
+    attendantId: "usr_4",
+    status: "checked_in",
+    totalAmount: 3200,
+    checkedInAt: hoursAgo(0.15),
+    customerName: "Sarah Naliaka",
+    vehicleLabel: "Mazda CX-5 · KDG 456B",
+    packageName: "Premium Shine",
+    attendantName: "Grace Achieng",
+    branchName: "Ngong Road",
+  },
+  {
+    id: "job_3",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_4",
+    vehicleId: "veh_4",
+    packageId: "pkg_1",
+    status: "checked_in",
+    totalAmount: 800,
+    checkedInAt: hoursAgo(0.05),
+    customerName: "Faith Wambui",
+    vehicleLabel: "Nissan Note · KDH 321D",
+    packageName: "Express Wash",
+    branchName: "Ngong Road",
+  },
+  {
+    id: "job_4",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_3",
+    vehicleId: "veh_3",
+    packageId: "pkg_2",
+    attendantId: "usr_3",
+    status: "completed",
+    totalAmount: 1800,
+    checkedInAt: hoursAgo(2),
+    startedAt: hoursAgo(1.8),
+    completedAt: hoursAgo(0.8),
+    customerName: "Michael Omondi",
+    vehicleLabel: "Subaru Forester · KDE 789C",
+    packageName: "Standard Detail",
+    attendantName: "James Mwangi",
+    branchName: "Ngong Road",
+  },
+  {
+    id: "job_5",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_5",
+    vehicleId: "veh_5",
+    packageId: "pkg_3",
+    attendantId: "usr_4",
+    status: "paid",
+    totalAmount: 3200,
+    checkedInAt: hoursAgo(4),
+    startedAt: hoursAgo(3.8),
+    completedAt: hoursAgo(2.2),
+    paidAt: hoursAgo(2),
+    customerName: "Brian Mutua",
+    vehicleLabel: "Land Cruiser Prado · KCB 654E",
+    packageName: "Premium Shine",
+    attendantName: "Grace Achieng",
+    branchName: "Ngong Road",
+  },
+  {
+    id: "job_6",
+    orgId: "org_1",
+    branchId: "br_2",
+    customerId: "cus_1",
+    vehicleId: "veh_1",
+    packageId: "pkg_1",
+    attendantId: "usr_5",
+    status: "in_progress",
+    totalAmount: 800,
+    checkedInAt: hoursAgo(0.3),
+    startedAt: hoursAgo(0.25),
+    customerName: "David Kamau",
+    vehicleLabel: "Toyota Wish · KDA 123A",
+    packageName: "Express Wash",
+    attendantName: "Daniel Kipchoge",
+    branchName: "Westlands",
+  },
+  {
+    id: "job_7",
+    orgId: "org_1",
+    branchId: "br_2",
+    customerId: "cus_3",
+    vehicleId: "veh_3",
+    packageId: "pkg_4",
+    attendantId: "usr_5",
+    status: "completed",
+    totalAmount: 1400,
+    checkedInAt: hoursAgo(3),
+    startedAt: hoursAgo(2.8),
+    completedAt: hoursAgo(1.5),
+    customerName: "Michael Omondi",
+    vehicleLabel: "Subaru Forester · KDE 789C",
+    packageName: "Interior Only",
+    attendantName: "Daniel Kipchoge",
+    branchName: "Westlands",
+  },
+  {
+    id: "job_8",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_2",
+    vehicleId: "veh_2",
+    packageId: "pkg_1",
+    attendantId: "usr_3",
+    status: "paid",
+    totalAmount: 900,
+    checkedInAt: hoursAgo(5),
+    startedAt: hoursAgo(4.9),
+    completedAt: hoursAgo(4.5),
+    paidAt: hoursAgo(4.4),
+    customerName: "Sarah Naliaka",
+    vehicleLabel: "Mazda CX-5 · KDG 456B",
+    packageName: "Express Wash",
+    attendantName: "James Mwangi",
+    branchName: "Ngong Road",
+  },
+];
+
+export const MOCK_BOOKINGS: Booking[] = [
+  {
+    id: "bk_1",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_3",
+    vehicleId: "veh_3",
+    packageId: "pkg_3",
+    status: "confirmed",
+    scheduledAt: hoursFromNow(2),
+    customerName: "Michael Omondi",
+    vehicleLabel: "Subaru Forester · KDE 789C",
+    packageName: "Premium Shine",
+    branchName: "Ngong Road",
+    createdAt: hoursAgo(24),
+  },
+  {
+    id: "bk_2",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_1",
+    vehicleId: "veh_1",
+    packageId: "pkg_2",
+    status: "scheduled",
+    scheduledAt: hoursFromNow(5),
+    notes: "Wants mat cleaning included",
+    customerName: "David Kamau",
+    vehicleLabel: "Toyota Wish · KDA 123A",
+    packageName: "Standard Detail",
+    branchName: "Ngong Road",
+    createdAt: hoursAgo(12),
+  },
+  {
+    id: "bk_3",
+    orgId: "org_1",
+    branchId: "br_2",
+    customerId: "cus_5",
+    vehicleId: "veh_5",
+    packageId: "pkg_2",
+    status: "confirmed",
+    scheduledAt: hoursFromNow(1),
+    customerName: "Brian Mutua",
+    vehicleLabel: "Land Cruiser Prado · KCB 654E",
+    packageName: "Standard Detail",
+    branchName: "Westlands",
+    createdAt: hoursAgo(48),
+  },
+  {
+    id: "bk_4",
+    orgId: "org_1",
+    branchId: "br_1",
+    customerId: "cus_4",
+    vehicleId: "veh_4",
+    packageId: "pkg_1",
+    status: "cancelled",
+    scheduledAt: hoursAgo(2),
+    customerName: "Faith Wambui",
+    vehicleLabel: "Nissan Note · KDH 321D",
+    packageName: "Express Wash",
+    branchName: "Ngong Road",
+    createdAt: hoursAgo(72),
+  },
+];
+
+export const MOCK_PAYMENTS: Payment[] = [
+  {
+    id: "pay_1",
+    orgId: "org_1",
+    branchId: "br_1",
+    jobId: "job_5",
+    customerId: "cus_5",
+    amount: 3200,
+    method: "mpesa",
+    status: "completed",
+    reference: "QEL7X2M9AB",
+    createdAt: hoursAgo(2),
+    customerName: "Brian Mutua",
+    jobLabel: "Premium Shine · KCB 654E",
+  },
+  {
+    id: "pay_2",
+    orgId: "org_1",
+    branchId: "br_1",
+    jobId: "job_8",
+    customerId: "cus_2",
+    amount: 900,
+    method: "cash",
+    status: "completed",
+    createdAt: hoursAgo(4.4),
+    customerName: "Sarah Naliaka",
+    jobLabel: "Express Wash · KDG 456B",
+  },
+  {
+    id: "pay_3",
+    orgId: "org_1",
+    branchId: "br_1",
+    jobId: "job_4",
+    customerId: "cus_3",
+    amount: 1800,
+    method: "card",
+    status: "pending",
+    createdAt: hoursAgo(0.7),
+    customerName: "Michael Omondi",
+    jobLabel: "Standard Detail · KDE 789C",
+  },
+];
+
+export const MOCK_INVENTORY: InventoryItem[] = [
+  {
+    id: "inv_1",
+    orgId: "org_1",
+    branchId: "br_1",
+    name: "Car shampoo (5L)",
+    sku: "CON-SHAMP-5L",
+    category: "consumable",
+    unit: "bottle",
+    quantity: 4,
+    reorderLevel: 6,
+    unitCost: 1200,
+    branchName: "Ngong Road",
+  },
+  {
+    id: "inv_2",
+    orgId: "org_1",
+    branchId: "br_1",
+    name: "Microfiber towels",
+    sku: "CON-TOWEL-PK",
+    category: "consumable",
+    unit: "pack",
+    quantity: 18,
+    reorderLevel: 10,
+    unitCost: 450,
+    branchName: "Ngong Road",
+  },
+  {
+    id: "inv_3",
+    orgId: "org_1",
+    branchId: "br_1",
+    name: "Tire shine spray",
+    sku: "RTL-TIRE-500",
+    category: "retail",
+    unit: "bottle",
+    quantity: 12,
+    reorderLevel: 8,
+    unitCost: 350,
+    unitPrice: 650,
+    branchName: "Ngong Road",
+  },
+  {
+    id: "inv_4",
+    orgId: "org_1",
+    branchId: "br_1",
+    name: "Dashboard polish",
+    sku: "RTL-DASH-300",
+    category: "retail",
+    unit: "bottle",
+    quantity: 3,
+    reorderLevel: 5,
+    unitCost: 280,
+    unitPrice: 500,
+    branchName: "Ngong Road",
+  },
+  {
+    id: "inv_5",
+    orgId: "org_1",
+    branchId: "br_2",
+    name: "Car shampoo (5L)",
+    sku: "CON-SHAMP-5L",
+    category: "consumable",
+    unit: "bottle",
+    quantity: 8,
+    reorderLevel: 6,
+    unitCost: 1200,
+    branchName: "Westlands",
+  },
+  {
+    id: "inv_6",
+    orgId: "org_1",
+    branchId: "br_2",
+    name: "Air fresheners",
+    sku: "RTL-AIR-ASST",
+    category: "retail",
+    unit: "unit",
+    quantity: 24,
+    reorderLevel: 15,
+    unitCost: 80,
+    unitPrice: 200,
+    branchName: "Westlands",
+  },
+];
+
+export const MOCK_STOCK_MOVEMENTS: StockMovement[] = [
+  {
+    id: "sm_1",
+    orgId: "org_1",
+    branchId: "br_1",
+    itemId: "inv_1",
+    type: "purchase",
+    quantity: 10,
+    unitCost: 1200,
+    notes: "Weekly restock",
+    createdAt: hoursAgo(48),
+    itemName: "Car shampoo (5L)",
+  },
+  {
+    id: "sm_2",
+    orgId: "org_1",
+    branchId: "br_1",
+    itemId: "inv_4",
+    type: "sale",
+    quantity: 2,
+    createdAt: hoursAgo(6),
+    itemName: "Dashboard polish",
+  },
+];
+
+export const MOCK_LOYALTY_PROGRAM: LoyaltyProgram = {
+  orgId: "org_1",
+  pointsPerCurrency: 1,
+  redemptionThreshold: 500,
+  redemptionValue: 250,
+  isActive: true,
+};
+
+export const MOCK_LOYALTY_TXNS: LoyaltyTransaction[] = [
+  {
+    id: "lt_1",
+    orgId: "org_1",
+    customerId: "cus_5",
+    points: 32,
+    type: "earn",
+    description: "Earned from Premium Shine",
+    createdAt: hoursAgo(2),
+    customerName: "Brian Mutua",
+  },
+  {
+    id: "lt_2",
+    orgId: "org_1",
+    customerId: "cus_3",
+    points: -500,
+    type: "redeem",
+    description: "Redeemed KES 250 off wash",
+    createdAt: hoursAgo(26),
+    customerName: "Michael Omondi",
+  },
+  {
+    id: "lt_3",
+    orgId: "org_1",
+    customerId: "cus_1",
+    points: 15,
+    type: "earn",
+    description: "Earned from Standard Detail",
+    createdAt: hoursAgo(50),
+    customerName: "David Kamau",
+  },
+];
+
+export const MOCK_COMMISSIONS: CommissionLedgerEntry[] = [
+  {
+    id: "com_1",
+    orgId: "org_1",
+    branchId: "br_1",
+    employeeId: "usr_3",
+    jobId: "job_8",
+    amount: 135,
+    rate: 0.15,
+    createdAt: hoursAgo(4.4),
+    employeeName: "James Mwangi",
+  },
+  {
+    id: "com_2",
+    orgId: "org_1",
+    branchId: "br_1",
+    employeeId: "usr_4",
+    jobId: "job_5",
+    amount: 320,
+    rate: 0.1,
+    createdAt: hoursAgo(2),
+    employeeName: "Grace Achieng",
+  },
+];
+
+export const MOCK_EXPENSES: Expense[] = [
+  {
+    id: "exp_1",
+    orgId: "org_1",
+    branchId: "br_1",
+    category: "Utilities",
+    amount: 8500,
+    description: "Water & electricity — June",
+    incurredAt: hoursAgo(72),
+  },
+  {
+    id: "exp_2",
+    orgId: "org_1",
+    branchId: "br_1",
+    category: "Supplies",
+    amount: 12000,
+    description: "Shampoo & towel restock",
+    incurredAt: hoursAgo(48),
+  },
+];
+
+export function getMockSession(): Session {
+  return {
+    user: MOCK_USERS[0],
+    org: MOCK_ORG,
+    branches: MOCK_BRANCHES,
+    accessToken: "mock_jwt_token_demo",
+    expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+  };
+}
+
+export function getDashboardKpis(branchId?: string | null): DashboardKpis {
+  const jobs = branchId
+    ? MOCK_JOBS.filter((j) => j.branchId === branchId)
+    : MOCK_JOBS;
+  const paidToday = jobs.filter((j) => j.status === "paid" || j.status === "completed");
+  const revenue = paidToday.reduce((sum, j) => sum + (j.status === "paid" ? j.totalAmount : 0), 0);
+  const completed = jobs.filter((j) => j.status === "completed" || j.status === "paid").length;
+  const active = jobs.filter((j) => j.status === "checked_in" || j.status === "in_progress").length;
+  const paidJobs = jobs.filter((j) => j.status === "paid");
+  const avg = paidJobs.length
+    ? paidJobs.reduce((s, j) => s + j.totalAmount, 0) / paidJobs.length
+    : 0;
+
+  return {
+    todayRevenue: revenue || 4100,
+    jobsCompleted: completed,
+    activeJobs: active,
+    avgTicketSize: Math.round(avg) || 1650,
+    revenueChangePercent: 12.4,
+    jobsChangePercent: 8.1,
+  };
+}
+
+export function getRevenueTrend(branchId?: string | null): RevenueTrendPoint[] {
+  void branchId;
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const revenues = [18200, 21400, 19800, 25600, 23100, 31200, 15400];
+  const jobs = [14, 17, 15, 21, 18, 26, 11];
+  return days.map((date, i) => ({ date, revenue: revenues[i], jobs: jobs[i] }));
+}
+
+export function getJobsByStatus(branchId?: string | null): JobsByStatus[] {
+  const jobs = branchId
+    ? MOCK_JOBS.filter((j) => j.branchId === branchId)
+    : MOCK_JOBS;
+  const statuses = ["checked_in", "in_progress", "completed", "paid"] as const;
+  return statuses.map((status) => ({
+    status,
+    count: jobs.filter((j) => j.status === status).length,
+  }));
+}
+
+export function getRecentActivity(branchId?: string | null): ActivityItem[] {
+  void branchId;
+  return [
+    {
+      id: "act_1",
+      type: "job",
+      message: "Faith Wambui checked in for Express Wash",
+      createdAt: hoursAgo(0.05),
+    },
+    {
+      id: "act_2",
+      type: "payment",
+      message: "Brian Mutua paid KES 3,200 via M-Pesa",
+      createdAt: hoursAgo(2),
+    },
+    {
+      id: "act_3",
+      type: "job",
+      message: "James Mwangi completed Standard Detail — KDE 789C",
+      createdAt: hoursAgo(0.8),
+    },
+    {
+      id: "act_4",
+      type: "inventory",
+      message: "Dashboard polish below reorder level at Ngong Road",
+      createdAt: hoursAgo(3),
+    },
+    {
+      id: "act_5",
+      type: "booking",
+      message: "New booking: Michael Omondi — Premium Shine at 2pm",
+      createdAt: hoursAgo(5),
+    },
+  ];
+}
+
+export function getReportSummary(branchId?: string | null): ReportSummary {
+  void branchId;
+  return {
+    revenue: 154700,
+    expenses: 42500,
+    netProfit: 112200,
+    jobCount: 98,
+    avgTicket: 1579,
+    commissionsPaid: 12480,
+  };
+}
+
+export function updateJobStatus(jobId: string, status: Job["status"]): Job | null {
+  const idx = MOCK_JOBS.findIndex((j) => j.id === jobId);
+  if (idx === -1) return null;
+  const job = { ...MOCK_JOBS[idx], status };
+  const nowIso = new Date().toISOString();
+  if (status === "in_progress") job.startedAt = nowIso;
+  if (status === "completed") job.completedAt = nowIso;
+  if (status === "paid") job.paidAt = nowIso;
+  MOCK_JOBS = [...MOCK_JOBS.slice(0, idx), job, ...MOCK_JOBS.slice(idx + 1)];
+  return job;
+}
